@@ -73,9 +73,10 @@ export default function RunRoute({ points, height = 220 }) {
 /**
  * 네이버 지도 위 경로.
  * - 처음에는 경로 전체가 보이게 맞추고, 새 위치가 들어올 때마다 다시 맞춘다 (자동 맞춤).
- * - 두 손가락으로 확대·축소하거나 +/− 버튼을 누르면 자동 맞춤을 멈추고 그 크기를 유지한다.
- *   '전체 경로'를 누르면 다시 자동 맞춤으로 돌아간다.
- * - 한 손가락으로 끌어 옮기기·회전·기울이기는 끈다 (지도가 세로 스크롤 화면 안에 있어 끌기가 스크롤과 겹친다).
+ * - 두 손가락으로 확대·축소하거나, 한 손가락으로 끌어 옮기거나, +/− 버튼을 누르면
+ *   자동 맞춤을 멈추고 그 위치·크기를 유지한다. 경로 맞춤 아이콘을 누르면 다시 자동 맞춤으로 돌아간다.
+ * - 끌어 옮기기는 지도 안에서만 먹고, 화면 스크롤은 지도 바깥을 끌면 된다.
+ *   회전·기울이기는 끈다 (경로를 보는 데 필요 없고 방향이 헷갈린다).
  * - 지도의 카메라는 `region`으로 매번 고정하지 않고(그러면 확대해도 바로 되돌아간다),
  *   처음 한 번 `initialRegion`으로 맞춘 뒤 ref로 움직인다.
  */
@@ -137,7 +138,7 @@ function RouteMap({ points, height }) {
         initialRegion={initialRegion}
         minZoom={MIN_ZOOM}
         maxZoom={MAX_ZOOM}
-        isScrollGesturesEnabled={false}
+        isScrollGesturesEnabled
         isZoomGesturesEnabled
         isTiltGesturesEnabled={false}
         isRotateGesturesEnabled={false}
